@@ -1,5 +1,5 @@
 
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import './App.css'
 import Banner from './components/Banner/Banner'
 import Container from './components/Container'
@@ -23,6 +23,14 @@ function App() {
 
   const [task, setTask] = useState([]);
   const [resolved, setResolved] = useState([]);
+  const [tickets, setTickets] = useState([]);
+
+
+  useEffect(()=> {
+    fetch('./tickets.json')
+    .then(res => res.json())
+    .then(data => setTickets(data))
+  }, [])
 
 
   
@@ -39,7 +47,8 @@ function App() {
       setTask(removeFromTask)
       const resolveList = [...resolved, el];
       setResolved(resolveList);
-      
+
+    setTickets(prev => prev.filter(t => t.id !== el.id))
       
 
   }
@@ -61,9 +70,12 @@ function App() {
           <div className=' col-span-12 md:col-span-9'>
             <div className='text-2xl font-semibold'>Customer Tickets</div>
             <div>
-               <Suspense fallback={<p>Tickets Are Loading...</p>}>
+               {/* <Suspense fallback={<p>Tickets Are Loading...</p>}>
                   <Tickets ticketPromise={ticketPromise} handleTickets={handleTickets}></Tickets>
-               </Suspense>
+               </Suspense> */}
+               {
+                 tickets.length === 0 ? "<p> Tickets are loading... </p>" : <Tickets tickets={tickets} handleTickets={handleTickets}></Tickets>
+               }
             </div>
           </div>
 

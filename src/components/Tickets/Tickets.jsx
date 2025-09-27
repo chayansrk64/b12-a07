@@ -1,9 +1,9 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import Ticket from '../Ticket/Ticket';
 
-const Tickets = ({ticketPromise, handleTickets}) => {
-
-    const tickets = use(ticketPromise);
+const Tickets = ({ticketPromise, handleTickets, tickets}) => {
+    
+    // const tickets = use(ticketPromise);
     // console.log(tickets);
     
 
