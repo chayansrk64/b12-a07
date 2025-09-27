@@ -10,13 +10,13 @@ import { toast, ToastContainer } from 'react-toastify'
 import TaskStatus from './TaskStatus/TaskStatus'
 import ResolveList from './components/ResolveList/ResolveList'
 
-const fetchTickets = async() => {
-   const res = await fetch('/tickets.json')
-   return res.json()
-}
+// const fetchTickets = async() => {
+//    const res = await fetch('/tickets.json')
+//    return res.json()
+// }
 
 
-const ticketPromise = fetchTickets();
+// const ticketPromise = fetchTickets();
 
 
 function App() {
