@@ -20,12 +20,18 @@ function App() {
 
   const [task, setTask] = useState([]);
  console.log(task);
+
   const handleTickets = (ticket) => {
-     
       toast('Ticket Added To the Task')
       const newTask = [...task, ticket]
       setTask(newTask)
   }
+
+  const compleButton = (el) => {
+      toast('Task Completed')
+  }
+
+
 
   const ticketPromise = fetchTickets();
   
@@ -50,7 +56,7 @@ function App() {
 
           <div className=' col-span-12 md:col-span-3 '>
              <h3 className='text-2xl font-semibold'>Task Status</h3>
-              <TaskStatus task={task}></TaskStatus>
+              <TaskStatus task={task} compleButton={compleButton}></TaskStatus>
           </div>
 
         </div>
