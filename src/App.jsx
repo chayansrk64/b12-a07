@@ -1,11 +1,13 @@
 
-import { Suspense } from 'react'
+import { Suspense, useState } from 'react'
 import './App.css'
 import Banner from './components/Banner/Banner'
 import Container from './components/Container'
 import Footer from './components/Footer/Footer'
 import Navbar from './components/Navbar/Navbar'
 import Tickets from './components/Tickets/Tickets'
+import { toast, ToastContainer } from 'react-toastify'
+import TaskStatus from './TaskStatus/TaskStatus'
 
 const fetchTickets = async() => {
    const res = await fetch('/tickets.json')
@@ -16,6 +18,15 @@ const fetchTickets = async() => {
 
 function App() {
 
+  const [task, setTask] = useState([]);
+ console.log(task);
+  const handleTickets = (ticket) => {
+     
+      toast('Ticket Added To the Task')
+      const newTask = [...task, ticket]
+      setTask(newTask)
+  }
+
   const ticketPromise = fetchTickets();
   
   
@@ -23,29 +34,30 @@ function App() {
     <div className='bg-[#f5f5f5]'>
      
         <Navbar></Navbar>
-        <Banner></Banner>
+        <Banner task={task}></Banner>
 
         <Container>
-          <div className='tickets-container grid grid-cols-1 md:grid-cols-12 gap-4 border-2 border-fuchsia-600'>
+          <div className='tickets-container grid grid-cols-1 md:grid-cols-12 gap-4  my-10'>
 
-          <div className='border-2 col-span-12 md:col-span-9 border-green-500'>
+          <div className=' col-span-12 md:col-span-9'>
             <div className='text-2xl font-semibold'>Customer Tickets</div>
             <div>
                <Suspense fallback={<p>Tickets Are Loading...</p>}>
-                  <Tickets ticketPromise={ticketPromise}></Tickets>
+                  <Tickets ticketPromise={ticketPromise} handleTickets={handleTickets}></Tickets>
                </Suspense>
             </div>
           </div>
 
-          <div className='border-2 col-span-12 md:col-span-3 border-orange-500'>
-            Task Status 
+          <div className=' col-span-12 md:col-span-3 '>
+             <h3 className='text-2xl font-semibold'>Task Status</h3>
+              <TaskStatus task={task}></TaskStatus>
           </div>
 
         </div>
         </Container>
 
         <Footer></Footer>
-
+     <ToastContainer></ToastContainer>
     </div>
   )
 }

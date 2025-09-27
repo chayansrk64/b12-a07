@@ -1,8 +1,12 @@
 import React from 'react';
 
-const Ticket = ({ticket}) => {
+const Ticket = ({ticket, handleTickets}) => {
+
+    
+   
+
     return (
-        <div className='p-4 bg-white rounded shadow'>
+        <div onClick={() => handleTickets(ticket)}  className='p-4 bg-white rounded shadow'>
             <div className='flex justify-between items-center'>
                 <h3 className='text-2xl font-semibold'>{ticket.title}</h3>
                 <div className={`flex items-center gap-2 ${ticket.status === "Open" ? " bg-green-200" : ticket.status === "In-Progress" ? "bg-yellow-200" : ""} px-3 py-1 rounded-3xl`}>
