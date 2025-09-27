@@ -8,6 +8,7 @@ import Navbar from './components/Navbar/Navbar'
 import Tickets from './components/Tickets/Tickets'
 import { toast, ToastContainer } from 'react-toastify'
 import TaskStatus from './TaskStatus/TaskStatus'
+import ResolveList from './components/ResolveList/ResolveList'
 
 const fetchTickets = async() => {
    const res = await fetch('/tickets.json')
@@ -15,11 +16,16 @@ const fetchTickets = async() => {
 }
 
 
+const ticketPromise = fetchTickets();
+
 
 function App() {
 
   const [task, setTask] = useState([]);
- console.log(task);
+  const [resolved, setResolved] = useState([]);
+
+
+  
 
   const handleTickets = (ticket) => {
       toast('Ticket Added To the Task')
@@ -29,18 +35,25 @@ function App() {
 
   const compleButton = (el) => {
       toast('Task Completed')
+      const removeFromTask = task.filter(t => t.id !==el.id)
+      setTask(removeFromTask)
+      const resolveList = [...resolved, el];
+      setResolved(resolveList);
+      
+      
+
   }
 
 
 
-  const ticketPromise = fetchTickets();
+  
   
   
   return (
     <div className='bg-[#f5f5f5]'>
      
         <Navbar></Navbar>
-        <Banner task={task}></Banner>
+        <Banner task={task} resolved={resolved}></Banner>
 
         <Container>
           <div className='tickets-container grid grid-cols-1 md:grid-cols-12 gap-4  my-10'>
@@ -55,8 +68,15 @@ function App() {
           </div>
 
           <div className=' col-span-12 md:col-span-3 '>
+            {/* task status */}
              <h3 className='text-2xl font-semibold'>Task Status</h3>
               <TaskStatus task={task} compleButton={compleButton}></TaskStatus>
+
+              {/* resolved list */}
+              <div>
+                <h3 className='text-2xl font-semibold'>Resolved List</h3>
+                <ResolveList resolved={resolved}></ResolveList>
+              </div>
           </div>
 
         </div>
