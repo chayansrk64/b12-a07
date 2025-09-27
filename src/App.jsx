@@ -81,11 +81,13 @@ function App() {
 
           <div className=' col-span-12 md:col-span-3 '>
             {/* task status */}
-             <h3 className='text-2xl font-semibold'>Task Status</h3>
+             <div className='p-4 md:p-0'>
+              <h3 className='text-2xl font-semibold'>Task Status</h3>
               <TaskStatus task={task} compleButton={compleButton}></TaskStatus>
+             </div>
 
               {/* resolved list */}
-              <div>
+              <div className='p-4 md:p-0'>
                 <h3 className='text-2xl font-semibold'>Resolved List</h3>
                 <ResolveList resolved={resolved}></ResolveList>
               </div>
